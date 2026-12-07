@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bazar do Rolândia | Desapego da Casa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fafaf9;
+      color: #1c1917;
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- BANNER FIXO DE AVISO OBRIGATÓRIO -->
+  <div class="bg-amber-950 text-amber-50 border-b border-amber-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center text-xs sm:text-sm font-medium">
+        <span class="inline-flex items-center gap-1.5 bg-amber-500 text-stone-950 font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wide text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          AVISO IMPORTANTE
+        </span>
+        <p class="leading-snug">
+          Retirada presencial <strong class="text-amber-300 underline decoration-amber-400 underline-offset-2">a partir do dia 27</strong> •
+          <span class="font-bold text-rose-300">Não realizamos entregas ou envios (somente retirada no local)</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO PÚBLICO LIMPO (ZERO BOTÕES DE ADMIN VISÍVEIS) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 leading-none truncate">
+            Bazar do Rolândia
+          </h1>
+          <p class="text-xs text-stone-500 mt-1">
+            Desapego da casa • Retirada a partir do dia 27
+          </p>
+        </div>
+      </div>
+
+      <!-- Indicador discreto de retirada local -->
+      <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-stone-600 bg-stone-100 px-3.5 py-2 rounded-xl border border-stone-200/80 shrink-0">
+        <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="headerLocationBadge">Retirada presencial</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== SEÇÃO 1: VITRINE PÚBLICA ==================== -->
+    <section id="vitrineSection" class="space-y-6">
+
+      <!-- Card de Apresentação e Regras -->
+      <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              Itens da casa com preços de desapego
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              Reserve online e retire a partir do dia 27
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+              Escolha os itens desejados, faça sua reserva informando nome e WhatsApp e confirme diretamente conosco.
+            </p>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 bg-stone-100 px-3.5 py-2 rounded-xl">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="heroLocationText">Local de retirada: Campo Limpo - Zona Sul, SP</span>
+            </div>
+          </div>
+
+          <!-- Bloco de Regras -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 lg:w-96 shrink-0 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 font-bold text-sm">27</div>
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-900">A partir do dia 27</h3>
+                <p class="text-xs text-stone-600 mt-0.5">Pagamentos e retiradas presenciais acontecem exclusivamente a partir do dia 27.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 pt-2.5 border-t border-stone-200">
+              <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Sem Envio ou Entrega</h3>
+                <p class="text-xs text-stone-600 mt-0.5">Não enviamos nem entregamos. O transporte na retirada é por conta do comprador.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Busca e Filtros -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 justify-between">
+          <!-- Campo de Busca -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar por nome, descrição ou categoria..."
+              class="w-full pl-10 pr-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+            />
+          </div>
+
+          <!-- Filtro de Status -->
+          <div id="statusFilterBar" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-status="todos" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-white cursor-pointer">
+              Todos (<span id="countAll">0</span>)
+            </button>
+            <button type="button" data-status="disponivel" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">
+              Disponíveis (<span id="countAvail">0</span>)
+            </button>
+            <button type="button" data-status="reservado" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">
+              Reservados (<span id="countRes">0</span>)
+            </button>
+            <button type="button" data-status="vendido" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">
+              Vendidos (<span id="countSold">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtro de Categorias -->
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 pt-2 border-t border-stone-100">
+          <button type="button" data-cat="Todos" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer">Todos</button>
+          <button type="button" data-cat="Móveis" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Móveis</button>
+          <button type="button" data-cat="Eletrodomésticos" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Eletrodomésticos</button>
+          <button type="button" data-cat="Eletrônicos" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Eletrônicos</button>
+          <button type="button" data-cat="Cozinha" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Cozinha</button>
+          <button type="button" data-cat="Decoração" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Decoração</button>
+          <button type="button" data-cat="Outros" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">Outros</button>
+        </div>
+      </div>
+
+      <!-- Aviso quando nenhum item corresponde ao filtro -->
+      <div id="emptyVitrineBox" class="hidden bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-3">
+        <p class="text-lg font-extrabold text-stone-800">Nenhum item encontrado</p>
+        <p class="text-sm text-stone-500">Tente limpar a busca ou selecionar outra categoria/status.</p>
+        <button type="button" id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 cursor-pointer">
+          Limpar Filtros
+        </button>
+      </div>
+
+      <!-- Grade de Produtos -->
+      <div id="vitrineGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== SEÇÃO 2: PAINEL ADMINISTRATIVO SECRETO ==================== -->
+    <section id="adminSection" class="hidden space-y-6">
+
+      <!-- Cabeçalho de Controle do Admin + Bloqueio Imediato -->
+      <div class="bg-stone-900 text-white rounded-3xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500 text-stone-950 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-extrabold">Modo Gestão Privado — Bazar do Rolândia</h2>
+              <span id="unsavedAlertPill" class="hidden px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold">
+                Alterações não exportadas
+              </span>
+            </div>
+            <p class="text-xs text-stone-300 mt-1">
+              Para publicar suas mudanças no GitHub Pages (e aparecer na aba anônima), clique em <strong class="text-emerald-400">Baixar Site Pronto (index.html)</strong> e envie o arquivo no seu repositório.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="lockAdminBtn"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0 flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Sair / Bloquear Painel</span>
+        </button>
+      </div>
+
+      <!-- Barra de Exportação e Backup -->
+      <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Publicação e Segurança</p>
+            <p class="text-xs text-stone-600 mt-0.5">
+              Versão embutida: <span id="embeddedVersionLabel" class="font-mono font-bold text-stone-900">1</span> • PIN protegido por hash SHA-256
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="exportHtmlBtn"
+              class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center gap-2 shadow-md transition-all cursor-pointer"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Baixar Site Pronto (index.html)</span>
+            </button>
+
+            <button
+              type="button"
+              id="exportJsonBtn"
+              class="px-3.5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold flex items-center gap-1.5 border border-stone-300 cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Exportar Backup (.json)</span>
+            </button>
+
+            <label class="px-3.5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold flex items-center gap-1.5 border border-stone-300 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Importar Backup (.json)</span>
+              <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Abas Internas do Painel -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-100">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="tabItemsBtn"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-900 text-white cursor-pointer"
+            >
+              Itens do Bazar (<span id="adminTotalCount">0</span>)
+            </button>
+            <button
+              type="button"
+              id="tabSettingsBtn"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer"
+            >
+              Configurações e PIN
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="clearExamplesBtn"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer"
+          >
+            Limpar exemplos
+          </button>
+        </div>
+      </div>
+
+      <!-- ABA A: ITENS DO BAZAR -->
+      <div id="paneAdminItems" class="space-y-6">
+
+        <!-- Formulário de Cadastro / Edição -->
+        <div id="itemFormCard" class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+          <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+            <div>
+              <h3 id="formHeading" class="text-lg font-extrabold text-stone-900">Adicionar Novo Item</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Fotos enviadas são otimizadas automaticamente (máx. 800px) para manter o arquivo leve</p>
+            </div>
+            <button
+              type="button"
+              id="cancelEditBtn"
+              class="hidden px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700 cursor-pointer"
+            >
+              Cancelar edição
+            </button>
+          </div>
+
+          <form id="itemForm" class="space-y-4 mt-5">
+            <input type="hidden" id="fieldItemId" />
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-5">
+                <label class="block text-xs font-bold text-stone-700 mb-1">Nome do Item *</label>
+                <input
+                  type="text"
+                  id="fieldTitle"
+                  required
+                  placeholder="Ex: Colchão Queen Size"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+                />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold text-stone-700 mb-1">Categoria *</label>
+                <select
+                  id="fieldCategory"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                >
+                  <option value="Móveis">Móveis</option>
+                  <option value="Eletrodomésticos">Eletrodomésticos</option>
+                  <option value="Eletrônicos">Eletrônicos</option>
+                  <option value="Cozinha">Cozinha</option>
+                  <option value="Decoração">Decoração</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-stone-700 mb-1">Preço (R$) *</label>
+                <input
+                  type="number"
+                  id="fieldPrice"
+                  required
+                  min="0"
+                  step="0.01"
+                  placeholder="500.00"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-stone-700 mb-1">Status *</label>
+                <select
+                  id="fieldStatus"
+                  class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                >
+                  <option value="disponivel">Disponível</option>
+                  <option value="reservado">Reservado</option>
+                  <option value="vendido">Vendido</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-6">
+                <label class="block text-xs font-bold text-stone-700 mb-1">Descrição e Detalhes *</label>
+                <textarea
+                  id="fieldDescription"
+                  rows="3"
+                  required
+                  placeholder="Estado de conservação, medidas, voltagem, observações para retirada a partir do dia 27..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                ></textarea>
+              </div>
+
+              <div class="md:col-span-6 bg-stone-50 p-3.5 rounded-2xl border border-stone-200 space-y-2.5">
+                <label class="block text-xs font-bold text-stone-700">Foto do Item (Upload leve ou URL)</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <label class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-xs font-bold text-stone-800 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                    <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>Enviar Foto</span>
+                    <input type="file" id="fieldPhotoFile" accept="image/*" class="hidden" />
+                  </label>
+
+                  <input
+                    type="url"
+                    id="fieldPhotoUrl"
+                    placeholder="Ou cole o link da foto (https://...)"
+                    class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                  />
+                </div>
+
+                <div id="photoPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-stone-200 h-28 bg-stone-200">
+                  <img id="photoPreviewImg" src="" alt="Prévia" class="w-full h-full object-cover" />
+                  <button
+                    type="button"
+                    id="clearPhotoBtn"
+                    class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-stone-900/85 text-white text-[11px] font-bold hover:bg-stone-900 cursor-pointer"
+                  >
+                    Remover foto
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button
+                type="submit"
+                class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-extrabold shadow-sm transition-all cursor-pointer"
+              >
+                Salvar Item
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista de Itens Cadastrados -->
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-extrabold text-stone-900 text-base">Itens Cadastrados (<span id="adminListCount">0</span>)</h3>
+            <span class="text-xs text-stone-500">Use "Liberar item" para cancelar reservas com 1 clique</span>
+          </div>
+          <div id="adminItemsContainer" class="divide-y divide-stone-100"></div>
+        </div>
+      </div>
+
+      <!-- ABA B: CONFIGURAÇÕES E SEGURANÇA -->
+      <div id="paneAdminSettings" class="hidden">
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm max-w-2xl">
+          <h3 class="text-lg font-extrabold text-stone-900">Configurações do Bazar do Rolândia</h3>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1 mb-6">Configure seu WhatsApp para receber reservas, o bairro/região de retirada e altere seu PIN secreto.</p>
+
+          <form id="settingsForm" class="space-y-5">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">WhatsApp do Proprietário (DDI + DDD + Número) *</label>
+              <input
+                type="text"
+                id="setWhatsapp"
+                required
+                placeholder="5511989403091"
+                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+              />
+              <p class="text-[11px] text-stone-500 mt-1">Apenas números com DDI 55. Exemplo: <code>5511989403091</code></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">Bairro / Região para Retirada *</label>
+              <input
+                type="text"
+                id="setLocation"
+                required
+                placeholder="Ex: Campo Limpo - Zona Sul, SP"
+                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+              />
+              <p class="text-[11px] text-stone-500 mt-1">Privacidade: deixe apenas o bairro e informe o endereço exato pelo WhatsApp após a reserva.</p>
+            </div>
+
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-2">
+              <label class="block text-xs font-bold text-stone-800">Alterar PIN Secreto (Opcional)</label>
+              <input
+                type="password"
+                id="setNewPin"
+                minlength="4"
+                autocomplete="new-password"
+                placeholder="Deixe em branco para manter o PIN atual"
+                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+              />
+              <p class="text-[11px] text-stone-500">
+                Seu PIN nunca fica salvo em texto aberto no código-fonte — apenas a assinatura criptográfica SHA-256 é gravada no arquivo exportado.
+              </p>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-extrabold shadow-sm cursor-pointer"
+              >
+                Salvar Configurações
+              </button>
+              <button
+                type="button"
+                id="exportHtmlSettingsBtn"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm cursor-pointer"
+              >
+                Baixar Site Pronto (index.html)
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-white border-t border-stone-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div>
+        <p class="font-extrabold text-stone-800 text-sm">Bazar do Rolândia</p>
+        <p id="footerLocationText" class="mt-0.5">Retirada presencial a partir do dia 27.</p>
+      </div>
+      <p class="text-rose-600 font-bold text-center sm:text-right">
+        Não realizamos entregas ou envios (somente retirada no local a partir do dia 27)
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: DETALHES E RESERVA ==================== -->
+  <div id="reserveModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-stone-200 my-auto">
+      <div class="relative h-60 sm:h-72 bg-stone-100">
+        <img id="modalItemImg" src="" alt="" class="w-full h-full object-cover" />
+        <button
+          type="button"
+          id="closeReserveModalBtn"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-stone-900 flex items-center justify-center shadow-md font-extrabold cursor-pointer"
+          aria-label="Fechar"
+        >
+          ✕
+        </button>
+        <div id="modalStatusPill" class="absolute bottom-4 left-4"></div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div>
+            <span id="modalItemCat" class="text-xs font-bold text-amber-700 uppercase tracking-wider">Categoria</span>
+            <h3 id="modalItemTitle" class="text-2xl font-extrabold text-stone-900 mt-0.5">Nome do Item</h3>
+          </div>
+          <div class="sm:text-right">
+            <span class="text-xs text-stone-500 block">Valor à vista</span>
+            <span id="modalItemPrice" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">R$ 0,00</span>
+          </div>
+        </div>
+
+        <p id="modalItemDesc" class="text-sm text-stone-600 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-200/80"></p>
+
+        <!-- Aviso Obrigatório de Retirada -->
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 space-y-1">
+          <p class="font-extrabold">Regras de Retirada — Bazar do Rolândia:</p>
+          <p>• Retirada presencial <strong>a partir do dia 27</strong> no local (<span id="modalLocationText"></span>).</p>
+          <p>• <strong>Não realizamos entregas ou envios</strong> (transporte por conta do comprador).</p>
+        </div>
+
+        <!-- Formulário de Reserva -->
+        <form id="reserveForm" class="space-y-4 pt-2 border-t border-stone-200">
+          <h4 class="font-extrabold text-stone-900 text-base">Preencha para reservar para o dia 27</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Seu Nome *</label>
+              <input
+                type="text"
+                id="buyerNameInput"
+                required
+                placeholder="Ex: Maria Souza"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Seu WhatsApp *</label>
+              <input
+                type="tel"
+                id="buyerPhoneInput"
+                required
+                placeholder="Ex: (11) 99999-9999"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+              />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 cursor-pointer select-none bg-stone-50 p-3.5 rounded-xl border border-stone-200">
+            <input type="checkbox" id="buyerAgreeCheck" required class="mt-0.5 w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500" />
+            <span class="text-xs text-stone-800 font-semibold">
+              Confirmo ciência da retirada presencial a partir do dia 27 e de que não há envio ou entrega.
+            </span>
+          </label>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm sm:text-base shadow-sm transition-all cursor-pointer"
+          >
+            Confirmar Reserva para dia 27
+          </button>
+        </form>
+
+        <!-- Tela de Confirmação após Reserva -->
+        <div id="reserveSuccessPane" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto font-extrabold text-xl shadow-sm">
+            ✓
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-lg font-extrabold text-emerald-950">Reserva registrada com sucesso!</h4>
+            <p class="text-xs sm:text-sm text-emerald-800">
+              Clique no botão verde abaixo para enviar sua confirmação no WhatsApp do <strong>Bazar do Rolândia</strong>:
+            </p>
+          </div>
+          <a
+            id="whatsappConfirmBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            <span>Enviar Confirmação no WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Aviso caso item já esteja reservado/vendido -->
+        <div id="unavailableBox" class="hidden bg-stone-100 rounded-2xl p-4 text-center space-y-2 border border-stone-200">
+          <p id="unavailableMsg" class="text-sm font-bold text-stone-700"></p>
+          <a
+            id="whatsappWaitlistLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block text-xs font-extrabold text-emerald-700 hover:text-emerald-800 underline"
+          >
+            Falar no WhatsApp sobre este item
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: AUTENTICAÇÃO SECRETA (PIN) ==================== -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-xl bg-stone-900 text-amber-400 text-xs font-extrabold">Acesso Restrito</span>
+        <button type="button" id="closePinModalBtn" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-500 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-extrabold text-stone-900">Autenticação do Proprietário</h3>
+        <p class="text-xs text-stone-500 mt-1">
+          Insira seu PIN secreto para liberar o painel de gestão.
+        </p>
+      </div>
+
+      <form id="pinForm" class="space-y-3">
+        <input
+          type="password"
+          id="pinInput"
+          placeholder="••••"
+          required
+          autocomplete="off"
+          class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+        />
+        <p id="pinErrorText" class="hidden text-xs text-rose-600 font-bold text-center">PIN incorreto. Acesso negado.</p>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-extrabold cursor-pointer"
+        >
+          Desbloquear Painel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CONFIRMAÇÃO DE AÇÃO ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 text-center space-y-4">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-stone-900">Confirmar ação?</h3>
+      <p id="confirmDesc" class="text-xs text-stone-500">Esta ação atualizará a lista do bazar.</p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" id="confirmCancelBtn" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold border border-stone-700">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toastText">Pronto!</span>
+    </div>
+  </div>
+
+  <!-- ==================== DADOS EMBUTIDOS (JSON SEGURO + PIN HASH SHA-256) ==================== -->
+  <script id="bazar-embedded-data" type="application/json">
+{
+  "dataVersion": 1,
+  "config": {
+    "whatsapp": "5511989403091",
+    "neighborhood": "Campo Limpo - Zona Sul, SP",
+    "pinHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+  },
+  "items": [
+    {
+      "id": "exemplo-colchao",
+      "isExample": true,
+      "title": "Colchão Queen Size",
+      "category": "Móveis",
+      "price": 680,
+      "status": "disponivel",
+      "description": "Colchão Queen Size (1,58m x 1,98m) de molas ensacadas com pillow top, super confortável e bem conservado. Retirada presencial a partir do dia 27.",
+      "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f5f5f4'/%3E%3Crect x='140' y='210' width='520' height='140' rx='22' fill='%23d6d3d1'/%3E%3Crect x='140' y='185' width='520' height='55' rx='18' fill='%23ffffff' stroke='%23a8a29e' stroke-width='3'/%3E%3Crect x='185' y='145' width='180' height='55' rx='16' fill='%23fef3c7' stroke='%23d97706' stroke-width='3'/%3E%3Crect x='435' y='145' width='180' height='55' rx='16' fill='%23fef3c7' stroke='%23d97706' stroke-width='3'/%3E%3Ctext x='400' y='415' font-family='sans-serif' font-size='26' font-weight='bold' fill='%2357534e' text-anchor='middle'%3EColch%C3%A3o Queen Size%3C/text%3E%3C/svg%3E",
+      "reservedBy": null
+    },
+    {
+      "id": "exemplo-cafeteira",
+      "isExample": true,
+      "title": "Cafeteira Elétrica",
+      "category": "Cozinha",
+      "price": 120,
+      "status": "disponivel",
+      "description": "Cafeteira elétrica 110V com jarra de vidro para até 30 cafezinhos e sistema corta-pingos. Funcionando 100%, retirada a partir do dia 27.",
+      "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f5f5f4'/%3E%3Crect x='290' y='110' width='220' height='250' rx='24' fill='%23292524'/%3E%3Crect x='325' y='200' width='150' height='120' rx='16' fill='%23e7e5e4'/%3E%3Cpath d='M330 265 Q400 280 470 265 L470 312 Q470 320 462 320 L338 320 Q330 320 330 312 Z' fill='%2378350f'/%3E%3Cpath d='M475 220 L515 220 Q530 220 530 235 L530 285 Q530 300 515 300 L475 300' fill='none' stroke='%23d97706' stroke-width='10'/%3E%3Ctext x='400' y='420' font-family='sans-serif' font-size='26' font-weight='bold' fill='%2357534e' text-anchor='middle'%3ECafeteira El%C3%A9trica%3C/text%3E%3C/svg%3E",
+      "reservedBy": null
+    },
+    {
+      "id": "exemplo-mesa",
+      "isExample": true,
+      "title": "Mesa de Escritório",
+      "category": "Móveis",
+      "price": 290,
+      "status": "disponivel",
+      "description": "Mesa escrivaninha em MDF amadeirado com estrutura metálica firme (1,20m x 0,60m), ideal para home office ou estudos. Fácil desmontagem para retirada.",
+      "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f5f5f4'/%3E%3Crect x='170' y='165' width='460' height='28' rx='10' fill='%23b45309'/%3E%3Crect x='200' y='193' width='18' height='165' rx='6' fill='%23292524'/%3E%3Crect x='582' y='193' width='18' height='165' rx='6' fill='%23292524'/%3E%3Crect x='430' y='193' width='150' height='95' rx='10' fill='%23d6d3d1' stroke='%2378716c' stroke-width='3'/%3E%3Ctext x='400' y='420' font-family='sans-serif' font-size='26' font-weight='bold' fill='%2357534e' text-anchor='middle'%3EMesa de Escrit%C3%B3rio%3C/text%3E%3C/svg%3E",
+      "reservedBy": null
+    }
+  ]
+}
+  </script>
+
+  <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+  <script>
+    (function () {
+      var STORAGE_KEY = 'bazar_do_rolandia_secure_v7';
+      var SESSION_AUTH_KEY = 'bazar_do_rolandia_session_ok';
+      var SECRET_PARAM_KEY = 'gestao';
+      var SECRET_PARAM_VAL = 'rolandia27';
+      // SHA-256 hex padrão para "1234"
+      var DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+
+      var DEFAULT_CONFIG = {
+        whatsapp: '5511989403091',
+        neighborhood: 'Campo Limpo - Zona Sul, SP',
+        pinHash: DEFAULT_PIN_HASH
+      };
+
+      var appState = {
+        dataVersion: 1,
+        config: {
+          whatsapp: DEFAULT_CONFIG.whatsapp,
+          neighborhood: DEFAULT_CONFIG.neighborhood,
+          pinHash: DEFAULT_CONFIG.pinHash
+        },
+        items: []
+      };
+
+      var activeStatusFilter = 'todos';
+      var activeCategoryFilter = 'Todos';
+      var currentModalItemId = null;
+      var tempUploadedPhoto = '';
+      var pendingActionFn = null;
+      var toastTimer = null;
+      var hasUnsavedExport = false;
+
+      // ==================== SHA-256 (WEB CRYPTO + FALLBACK SÍNCRONO) ====================
+      function sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        var mathPow = Math.pow;
+        var maxWord = mathPow(2, 32);
+        var i, j;
+        var result = '';
+        var words = [];
+        var asciiBitLength = ascii.length * 8;
+        var hash = [];
+        var k = [];
+        var primeCounter = 0;
+        var isComposite = {};
+
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
+            }
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        ascii += '\x80';
+        while ((ascii.length % 64) - 56) ascii += '\x00';
+        for (i = 0; i < ascii.length; i++) {
+          j = ascii.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+
+        for (j = 0; j < words.length; ) {
+          var w = words.slice(j, (j += 16));
+          var oldHash = hash;
+          hash = hash.slice(0, 8);
+
+          for (i = 0; i < 64; i++) {
+            var w15 = w[i - 15], w2 = w[i - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 =
+              hash[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            var temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+
+          for (i = 0; i < 8; i++) {
+            hash[i] = (hash[i] + oldHash[i]) | 0;
+          }
+        }
+
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            var b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? 0 : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      function computeSha256Hex(plainText) {
+        var utf8Str = unescape(encodeURIComponent(String(plainText)));
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          try {
+            var bytes = new TextEncoder().encode(String(plainText));
+            return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+              var arr = Array.from(new Uint8Array(buf));
+              return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+            }).catch(function () {
+              return sha256Fallback(utf8Str);
+            });
+          } catch (e) {
+            return Promise.resolve(sha256Fallback(utf8Str));
+          }
+        }
+        return Promise.resolve(sha256Fallback(utf8Str));
+      }
+
+      // ==================== LEITURA & SINCRONIZAÇÃO DE DADOS ====================
+      function normalizePayload(rawObj) {
+        if (!rawObj || typeof rawObj !== 'object') return null;
+        var rawCfg = rawObj.config || rawObj.settings || {};
+        var cleanNeighborhood = rawCfg.neighborhood || rawCfg.bairro || rawCfg.location || DEFAULT_CONFIG.neighborhood;
+        var cleanHash = rawCfg.pinHash || DEFAULT_PIN_HASH;
+        return {
+          dataVersion: Number(rawObj.dataVersion || 1),
+          config: {
+            whatsapp: String(rawCfg.whatsapp || DEFAULT_CONFIG.whatsapp).replace(/\D/g, '') || DEFAULT_CONFIG.whatsapp,
+            neighborhood: String(cleanNeighborhood),
+            pinHash: String(cleanHash)
+          },
+          items: Array.isArray(rawObj.items) ? rawObj.items : []
+        };
+      }
+
+      function readEmbeddedData() {
+        try {
+          var el = document.getElementById('bazar-embedded-data');
+          if (!el || !el.textContent) return null;
+          var parsed = JSON.parse(el.textContent);
+          return normalizePayload(parsed);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function readLocalData() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          return normalizePayload(parsed);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveToLocalStorage() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          // Em modo anônimo restrito, continua funcionando normalmente em memória
+        }
+      }
+
+      function loadInitialState() {
+        var embedded = readEmbeddedData();
+        var localData = readLocalData();
+
+        if (embedded && localData) {
+          if (embedded.dataVersion >= localData.dataVersion) {
+            appState = embedded;
+            saveToLocalStorage();
+          } else {
+            appState = localData;
+          }
+        } else if (embedded) {
+          appState = embedded;
+          saveToLocalStorage();
+        } else if (localData) {
+          appState = localData;
+        }
+      }
+
+      // ==================== SESSÃO SECRETA ====================
+      function isSessionAuthenticated() {
+        try {
+          return window.sessionStorage.getItem(SESSION_AUTH_KEY) === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setSessionAuthenticated(flag) {
+        try {
+          if (flag) {
+            window.sessionStorage.setItem(SESSION_AUTH_KEY, 'true');
+          } else {
+            window.sessionStorage.removeItem(SESSION_AUTH_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function cleanSecretQueryFromUrl() {
+        try {
+          if (window.history && window.history.replaceState) {
+            var cleanUrl = window.location.pathname + window.location.hash;
+            window.history.replaceState(null, '', cleanUrl);
+          }
+        } catch (e) {}
+      }
+
+      function checkSecretEntryTrigger() {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          if (params.get(SECRET_PARAM_KEY) === SECRET_PARAM_VAL) {
+            if (isSessionAuthenticated()) {
+              unlockAdminUI();
+            } else {
+              openPinGate();
+            }
+          } else if (isSessionAuthenticated()) {
+            unlockAdminUI();
+          }
+        } catch (e) {}
+      }
+
+      function openPinGate() {
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErrorText').classList.add('hidden');
+        openModal('pinModal');
+        setTimeout(function () {
+          try { document.getElementById('pinInput').focus(); } catch (e) {}
+        }, 80);
+      }
+
+      function unlockAdminUI() {
+        document.getElementById('vitrineSection').classList.add('hidden');
+        document.getElementById('adminSection').classList.remove('hidden');
+        fillSettingsInputs();
+        renderAdminList();
+      }
+
+      function lockAndExitAdmin() {
+        setSessionAuthenticated(false);
+        cleanSecretQueryFromUrl();
+        document.getElementById('adminSection').classList.add('hidden');
+        document.getElementById('vitrineSection').classList.remove('hidden');
+        renderVitrine();
+        showToast('Painel bloqueado e ocultado.');
+      }
+
+      // ==================== UTILITÁRIOS DE INTERFACE ====================
+      function markDirty(dirty) {
+        hasUnsavedExport = Boolean(dirty);
+        try {
+          var pill = document.getElementById('unsavedAlertPill');
+          if (pill) {
+            if (hasUnsavedExport) pill.classList.remove('hidden');
+            else pill.classList.add('hidden');
+          }
+        } catch (e) {}
+      }
+
+      function formatBRL(value) {
+        try {
+          return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        } catch (e) {
+          return 'R$ ' + Number(value || 0).toFixed(2);
+        }
+      }
+
+      function escapeHtml(text) {
+        if (text === null || text === undefined) return '';
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        try {
+          var box = document.getElementById('toastBox');
+          var txt = document.getElementById('toastText');
+          if (!box || !txt) return;
+          txt.textContent = msg;
+          box.classList.remove('hidden');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            box.classList.add('hidden');
+          }, 4200);
+        } catch (e) {}
+      }
+
+      function syncLocations() {
+        try {
+          var loc = (appState.config && appState.config.neighborhood) ? appState.config.neighborhood : DEFAULT_CONFIG.neighborhood;
+          document.getElementById('headerLocationBadge').textContent = loc;
+          document.getElementById('heroLocationText').textContent = 'Local de retirada: ' + loc;
+          document.getElementById('modalLocationText').textContent = loc;
+          document.getElementById('footerLocationText').textContent = 'Retirada presencial a partir do dia 27 • Local: ' + loc;
+          var verEl = document.getElementById('embeddedVersionLabel');
+          if (verEl) verEl.textContent = String(appState.dataVersion || 1);
+        } catch (e) {}
+      }
+
+      function fillSettingsInputs() {
+        try {
+          document.getElementById('setWhatsapp').value = appState.config.whatsapp || DEFAULT_CONFIG.whatsapp;
+          document.getElementById('setLocation').value = appState.config.neighborhood || DEFAULT_CONFIG.neighborhood;
+          document.getElementById('setNewPin').value = '';
+        } catch (e) {}
+      }
+
+      function renderAll() {
+        updateCounts();
+        renderVitrine();
+        renderAdminList();
+        syncLocations();
+      }
+
+      function updateCounts() {
+        try {
+          var items = appState.items || [];
+          var total = items.length;
+          var avail = 0;
+          var res = 0;
+          var sold = 0;
+
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].status === 'disponivel') avail++;
+            else if (items[i].status === 'reservado') res++;
+            else if (items[i].status === 'vendido') sold++;
+          }
+
+          document.getElementById('countAll').textContent = total;
+          document.getElementById('countAvail').textContent = avail;
+          document.getElementById('countRes').textContent = res;
+          document.getElementById('countSold').textContent = sold;
+          document.getElementById('adminTotalCount').textContent = total;
+          document.getElementById('adminListCount').textContent = total;
+        } catch (e) {}
+      }
+
+      // ==================== RENDERIZAÇÃO DA VITRINE PÚBLICA ====================
+      function renderVitrine() {
+        try {
+          var grid = document.getElementById('vitrineGrid');
+          var emptyBox = document.getElementById('emptyVitrineBox');
+          var searchVal = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+
+          var filtered = (appState.items || []).filter(function (item) {
+            var okStatus = activeStatusFilter === 'todos' || item.status === activeStatusFilter;
+            var okCat = activeCategoryFilter === 'Todos' || item.category === activeCategoryFilter;
+            var okText = !searchVal ||
+              (item.title && item.title.toLowerCase().indexOf(searchVal) !== -1) ||
+              (item.category && item.category.toLowerCase().indexOf(searchVal) !== -1) ||
+              (item.description && item.description.toLowerCase().indexOf(searchVal) !== -1);
+            return okStatus && okCat && okText;
+          });
+
+          if (filtered.length === 0) {
+            grid.innerHTML = '';
+            emptyBox.classList.remove('hidden');
+            return;
+          }
+
+          emptyBox.classList.add('hidden');
+          var htmlParts = [];
+
+          for (var i = 0; i < filtered.length; i++) {
+            var item = filtered[i];
+            var isAvail = item.status === 'disponivel';
+            var isRes = item.status === 'reservado';
+            var badge = '';
+
+            if (isAvail) {
+              badge = '<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-sm">Disponível</span>';
+            } else if (isRes) {
+              badge = '<span class="px-3 py-1 rounded-full bg-amber-500 text-stone-950 text-xs font-extrabold shadow-sm">Reservado</span>';
+            } else {
+              badge = '<span class="px-3 py-1 rounded-full bg-rose-700 text-white text-xs font-extrabold shadow-sm">Vendido</span>';
+            }
+
+            var btnLabel = isAvail ? 'Reservar' : 'Ver detalhes';
+            var btnClass = isAvail
+              ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
+              : 'bg-stone-100 hover:bg-stone-200 text-stone-700';
+
+            htmlParts.push(
+              '<article data-open-id="' + escapeHtml(item.id) + '" class="vitrine-card bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer">' +
+                '<div class="relative h-56 bg-stone-100 overflow-hidden">' +
+                  '<img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.title) + '" class="w-full h-full object-cover ' + (item.status === 'vendido' ? 'grayscale' : '') + '" />' +
+                  '<div class="absolute top-3 left-3">' + badge + '</div>' +
+                  '<div class="absolute top-3 right-3">' +
+                    '<span class="px-2.5 py-1 rounded-xl bg-white/95 text-stone-800 text-[11px] font-bold shadow-sm">' + escapeHtml(item.category || 'Outros') + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="p-5 flex-1 flex flex-col justify-between space-y-4">' +
+                  '<div class="space-y-2">' +
+                    '<h3 class="text-lg font-extrabold text-stone-900 line-clamp-1">' + escapeHtml(item.title) + '</h3>' +
+                    '<p class="text-xs sm:text-sm text-stone-600 line-clamp-2 leading-relaxed">' + escapeHtml(item.description) + '</p>' +
+                  '</div>' +
+                  '<div class="pt-3 border-t border-stone-100 space-y-3">' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                      '<div>' +
+                        '<span class="text-[11px] text-stone-500 block">Valor à vista</span>' +
+                        '<span class="text-xl font-extrabold text-stone-900">' + formatBRL(item.price) + '</span>' +
+                      '</div>' +
+                      '<button type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ' + btnClass + '">' + btnLabel + '</button>' +
+                    '</div>' +
+                    '<div class="text-[11px] font-bold text-amber-900 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200">' +
+                      'Retirada no local a partir do dia 27 • Sem envio' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }
+
+          grid.innerHTML = htmlParts.join('');
+        } catch (e) {}
+      }
+
+      // ==================== RENDERIZAÇÃO DA LISTA DO ADMIN ====================
+      function renderAdminList() {
+        try {
+          var container = document.getElementById('adminItemsContainer');
+          var items = appState.items || [];
+
+          if (items.length === 0) {
+            container.innerHTML = '<div class="p-10 text-center text-sm text-stone-500">Nenhum item cadastrado. Use o formulário acima para adicionar seus produtos.</div>';
+            return;
+          }
+
+          var rows = [];
+          for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            var isLocked = item.status === 'reservado' || item.status === 'vendido';
+            var statusBadge = '';
+
+            if (item.status === 'disponivel') {
+              statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Disponível</span>';
+            } else if (item.status === 'reservado') {
+              statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">Reservado</span>';
+            } else {
+              statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Vendido</span>';
+            }
+
+            var buyerLine = '';
+            if (item.reservedBy && item.reservedBy.name) {
+              buyerLine = '<p class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 inline-block px-2.5 py-1 rounded-lg mt-1.5">Reservado por: ' +
+                escapeHtml(item.reservedBy.name) + ' (' + escapeHtml(item.reservedBy.phone || '') + ')</p>';
+            }
+
+            var releaseButton = isLocked
+              ? '<button type="button" data-action="release" data-id="' + escapeHtml(item.id) + '" class="admin-action-btn px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm cursor-pointer">Liberar item</button>'
+              : '';
+
+            rows.push(
+              '<div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50">' +
+                '<div class="flex items-start sm:items-center gap-4">' +
+                  '<img src="' + escapeHtml(item.imageUrl) + '" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-stone-200 shrink-0" />' +
+                  '<div>' +
+                    '<div class="flex flex-wrap items-center gap-2">' +
+                      statusBadge +
+                      '<span class="text-xs font-semibold text-stone-500">' + escapeHtml(item.category) + '</span>' +
+                      '<span class="text-xs font-extrabold text-emerald-700">' + formatBRL(item.price) + '</span>' +
+                    '</div>' +
+                    '<h4 class="font-extrabold text-stone-900 text-base mt-1">' + escapeHtml(item.title) + '</h4>' +
+                    '<p class="text-xs text-stone-500 line-clamp-1 mt-0.5">' + escapeHtml(item.description) + '</p>' +
+                    buyerLine +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+                  releaseButton +
+                  '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '" class="admin-action-btn px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-extrabold cursor-pointer">Editar</button>' +
+                  '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '" class="admin-action-btn px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer">Excluir</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+
+          container.innerHTML = rows.join('');
+        } catch (e) {}
+      }
+
+      function showAdminSubTab(sub) {
+        var pItems = document.getElementById('paneAdminItems');
+        var pSet = document.getElementById('paneAdminSettings');
+        var bItems = document.getElementById('tabItemsBtn');
+        var bSet = document.getElementById('tabSettingsBtn');
+
+        if (sub === 'settings') {
+          pItems.classList.add('hidden');
+          pSet.classList.remove('hidden');
+          bSet.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-900 text-white cursor-pointer';
+          bItems.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer';
+        } else {
+          pSet.classList.add('hidden');
+          pItems.classList.remove('hidden');
+          bItems.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-900 text-white cursor-pointer';
+          bSet.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer';
+        }
+      }
+
+      // ==================== MODAIS ====================
+      function openModal(id) {
+        var m = document.getElementById(id);
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        }
+      }
+
+      function closeModal(id) {
+        var m = document.getElementById(id);
+        if (m) {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
+      function openReserveModal(itemId) {
+        var item = null;
+        for (var i = 0; i < appState.items.length; i++) {
+          if (appState.items[i].id === itemId) {
+            item = appState.items[i];
+            break;
+          }
+        }
+        if (!item) return;
+
+        currentModalItemId = item.id;
+        document.getElementById('modalItemImg').src = item.imageUrl;
+        document.getElementById('modalItemCat').textContent = item.category || 'Outros';
+        document.getElementById('modalItemTitle').textContent = item.title;
+        document.getElementById('modalItemPrice').textContent = formatBRL(item.price);
+        document.getElementById('modalItemDesc').textContent = item.description;
+
+        var pill = document.getElementById('modalStatusPill');
+        var form = document.getElementById('reserveForm');
+        var successPane = document.getElementById('reserveSuccessPane');
+        var unavailBox = document.getElementById('unavailableBox');
+
+        successPane.classList.add('hidden');
+
+        if (item.status === 'disponivel') {
+          pill.innerHTML = '<span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow">Disponível</span>';
+          form.classList.remove('hidden');
+          unavailBox.classList.add('hidden');
+          document.getElementById('buyerNameInput').value = '';
+          document.getElementById('buyerPhoneInput').value = '';
+          document.getElementById('buyerAgreeCheck').checked = false;
+        } else {
+          form.classList.add('hidden');
+          unavailBox.classList.remove('hidden');
+          if (item.status === 'reservado') {
+            pill.innerHTML = '<span class="px-3.5 py-1.5 rounded-full bg-amber-500 text-stone-950 text-xs font-extrabold shadow">Reservado</span>';
+            document.getElementById('unavailableMsg').textContent = 'Este item já está reservado para retirada a partir do dia 27.';
+          } else {
+            pill.innerHTML = '<span class="px-3.5 py-1.5 rounded-full bg-rose-700 text-white text-xs font-extrabold shadow">Vendido</span>';
+            document.getElementById('unavailableMsg').textContent = 'Este item já foi vendido.';
+          }
+          var cleanWhats = (appState.config.whatsapp || DEFAULT_CONFIG.whatsapp).replace(/\D/g, '');
+          var waitText = encodeURIComponent('Olá! Vi o item *' + item.title + '* no Bazar do Rolândia e gostaria de saber se há fila de espera.');
+          document.getElementById('whatsappWaitlistLink').href = 'https://wa.me/' + cleanWhats + '?text=' + waitText;
+        }
+
+        openModal('reserveModal');
+      }
+
+      // ==================== EXPORTAÇÃO HTML À PROVA DE FALHAS ====================
+      function serializeSafeScriptJSON(obj) {
+        return JSON.stringify(obj, null, 2)
+          .replace(/&/g, '\\u0026')
+          .replace(/</g, '\\u003c')
+          .replace(/>/g, '\\u003e')
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+      }
+
+      function exportStandaloneHTML() {
+        try {
+          appState.dataVersion = Date.now();
+          saveToLocalStorage();
+          syncLocations();
+
+          var clone = document.documentElement.cloneNode(true);
+
+          // Garante que o HTML exportado sempre abra na vitrine pública (painel oculto)
+          var vSec = clone.querySelector('#vitrineSection');
+          var aSec = clone.querySelector('#adminSection');
+          if (vSec) vSec.classList.remove('hidden');
+          if (aSec) aSec.classList.add('hidden');
+
+          var pill = clone.querySelector('#unsavedAlertPill');
+          if (pill) pill.classList.add('hidden');
+
+          var gridClone = clone.querySelector('#vitrineGrid');
+          if (gridClone) gridClone.innerHTML = '';
+          var adminListClone = clone.querySelector('#adminItemsContainer');
+          if (adminListClone) adminListClone.innerHTML = '';
+
+          var modalIds = ['reserveModal', 'pinModal', 'confirmModal', 'toastBox'];
+          for (var i = 0; i < modalIds.length; i++) {
+            var m = clone.querySelector('#' + modalIds[i]);
+            if (m) {
+              m.classList.add('hidden');
+              m.classList.remove('flex');
+            }
+          }
+
+          var safeJson = serializeSafeScriptJSON(appState);
+          var dataScript = clone.querySelector('#bazar-embedded-data');
+          if (dataScript) {
+            dataScript.textContent = '\n' + safeJson + '\n  ';
+          }
+
+          var fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+          var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'index.html';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          markDirty(false);
+          showToast('Arquivo index.html baixado! Suba ele no GitHub para publicar.');
+        } catch (err) {
+          showToast('Erro ao gerar index.html. Tente exportar o backup JSON.');
+        }
+      }
+
+      function exportBackupJSON() {
+        try {
+          var jsonStr = JSON.stringify(appState, null, 2);
+          var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'backup-bazar-do-rolandia.json';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showToast('Backup (.json) exportado!');
+        } catch (err) {
+          showToast('Não foi possível exportar o JSON.');
+        }
+      }
+
+      // ==================== FORMULÁRIO DE ITEM & COMPRESSÃO DE FOTO ====================
+      function compressImageFile(file, callback) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 800;
+            var w = img.width;
+            var h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            var compressed = canvas.toDataURL('image/jpeg', 0.72);
+            callback(compressed);
+          };
+          img.onerror = function () {
+            callback(ev.target.result);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function resetItemForm() {
+        document.getElementById('itemForm').reset();
+        document.getElementById('fieldItemId').value = '';
+        document.getElementById('formHeading').textContent = 'Adicionar Novo Item';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+        tempUploadedPhoto = '';
+        document.getElementById('photoPreviewWrap').classList.add('hidden');
+      }
+
+      function loadItemForEdit(itemId) {
+        var item = null;
+        for (var i = 0; i < appState.items.length; i++) {
+          if (appState.items[i].id === itemId) {
+            item = appState.items[i];
+            break;
+          }
+        }
+        if (!item) return;
+
+        showAdminSubTab('items');
+        document.getElementById('formHeading').textContent = 'Editando: ' + item.title;
+        document.getElementById('cancelEditBtn').classList.remove('hidden');
+        document.getElementById('fieldItemId').value = item.id;
+        document.getElementById('fieldTitle').value = item.title || '';
+        document.getElementById('fieldCategory').value = item.category || 'Móveis';
+        document.getElementById('fieldPrice').value = item.price || 0;
+        document.getElementById('fieldStatus').value = item.status || 'disponivel';
+        document.getElementById('fieldDescription').value = item.description || '';
+
+        tempUploadedPhoto = '';
+        document.getElementById('fieldPhotoFile').value = '';
+        document.getElementById('fieldPhotoUrl').value = '';
+
+        if (item.imageUrl) {
+          if (item.imageUrl.indexOf('data:') === 0) {
+            tempUploadedPhoto = item.imageUrl;
+          } else {
+            document.getElementById('fieldPhotoUrl').value = item.imageUrl;
+          }
+          document.getElementById('photoPreviewImg').src = item.imageUrl;
+          document.getElementById('photoPreviewWrap').classList.remove('hidden');
+        } else {
+          document.getElementById('photoPreviewWrap').classList.add('hidden');
+        }
+
+        document.getElementById('itemFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function openConfirmDialog(title, desc, callback) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmDesc').textContent = desc;
+        pendingActionFn = callback;
+        openModal('confirmModal');
+      }
+
+      // ==================== EVENTOS ====================
+      function bindEvents() {
+        // Atalho secreto de teclado: Ctrl + Shift + L
+        document.addEventListener('keydown', function (e) {
+          if (e.ctrlKey && e.shiftKey && (e.key === 'L' || e.key === 'l')) {
+            e.preventDefault();
+            if (isSessionAuthenticated()) {
+              unlockAdminUI();
+              showToast('Painel administrativo aberto.');
+            } else {
+              openPinGate();
+            }
+          }
+        });
+
+        // Bloquear e sair do admin
+        document.getElementById('lockAdminBtn').addEventListener('click', lockAndExitAdmin);
+
+        // Modal PIN
+        document.getElementById('closePinModalBtn').addEventListener('click', function () {
+          closeModal('pinModal');
+          cleanSecretQueryFromUrl();
+        });
+
+        document.getElementById('pinForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var entered = (document.getElementById('pinInput').value || '').trim();
+          var expectedHash = (appState.config && appState.config.pinHash) ? appState.config.pinHash : DEFAULT_PIN_HASH;
+
+          computeSha256Hex(entered).then(function (enteredHash) {
+            if (enteredHash === expectedHash) {
+              setSessionAuthenticated(true);
+              closeModal('pinModal');
+              unlockAdminUI();
+              showToast('Acesso autorizado!');
+            } else {
+              document.getElementById('pinErrorText').classList.remove('hidden');
+            }
+          });
+        });
+
+        // Busca e filtros da vitrine
+        document.getElementById('searchInput').addEventListener('input', renderVitrine);
+
+        document.getElementById('statusFilterBar').addEventListener('click', function (e) {
+          var btn = e.target.closest('.status-btn');
+          if (!btn) return;
+          activeStatusFilter = btn.getAttribute('data-status');
+          var allBtns = document.querySelectorAll('.status-btn');
+          for (var i = 0; i < allBtns.length; i++) {
+            var isThis = allBtns[i] === btn;
+            allBtns[i].className = isThis
+              ? 'status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-white cursor-pointer'
+              : 'status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer';
+          }
+          renderVitrine();
+        });
+
+        document.getElementById('categoryFilterBar').addEventListener('click', function (e) {
+          var btn = e.target.closest('.cat-btn');
+          if (!btn) return;
+          activeCategoryFilter = btn.getAttribute('data-cat');
+          var allBtns = document.querySelectorAll('.cat-btn');
+          for (var i = 0; i < allBtns.length; i++) {
+            var isThis = allBtns[i] === btn;
+            allBtns[i].className = isThis
+              ? 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer'
+              : 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer';
+          }
+          renderVitrine();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', function () {
+          document.getElementById('searchInput').value = '';
+          activeStatusFilter = 'todos';
+          activeCategoryFilter = 'Todos';
+          var stBtns = document.querySelectorAll('.status-btn');
+          for (var i = 0; i < stBtns.length; i++) {
+            stBtns[i].className = stBtns[i].getAttribute('data-status') === 'todos'
+              ? 'status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-white cursor-pointer'
+              : 'status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer';
+          }
+          var ctBtns = document.querySelectorAll('.cat-btn');
+          for (var j = 0; j < ctBtns.length; j++) {
+            ctBtns[j].className = ctBtns[j].getAttribute('data-cat') === 'Todos'
+              ? 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer'
+              : 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer';
+          }
+          renderVitrine();
+        });
+
+        // Clique nos cards da vitrine
+        document.getElementById('vitrineGrid').addEventListener('click', function (e) {
+          var card = e.target.closest('.vitrine-card');
+          if (!card) return;
+          var id = card.getAttribute('data-open-id');
+          if (id) openReserveModal(id);
+        });
+
+        // Modal de Reserva
+        document.getElementById('closeReserveModalBtn').addEventListener('click', function () {
+          closeModal('reserveModal');
+        });
+
+        document.getElementById('reserveForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var buyerName = (document.getElementById('buyerNameInput').value || '').trim();
+          var buyerPhone = (document.getElementById('buyerPhoneInput').value || '').trim();
+          if (!buyerName || !buyerPhone || !currentModalItemId) return;
+
+          var targetItem = null;
+          for (var i = 0; i < appState.items.length; i++) {
+            if (appState.items[i].id === currentModalItemId) {
+              targetItem = appState.items[i];
+              break;
+            }
+          }
+          if (!targetItem) return;
+
+          targetItem.status = 'reservado';
+          targetItem.reservedBy = {
+            name: buyerName,
+            phone: buyerPhone,
+            date: new Date().toISOString()
+          };
+
+          saveToLocalStorage();
+          markDirty(true);
+          renderAll();
+
+          document.getElementById('reserveForm').classList.add('hidden');
+          document.getElementById('modalStatusPill').innerHTML = '<span class="px-3.5 py-1.5 rounded-full bg-amber-500 text-stone-950 text-xs font-extrabold shadow">Reservado</span>';
+
+          var cleanWhats = (appState.config.whatsapp || DEFAULT_CONFIG.whatsapp).replace(/\D/g, '');
+          var msg =
+            'Olá! Acabei de reservar um item no *Bazar do Rolândia*:\n\n' +
+            '• *Item:* ' + targetItem.title + '\n' +
+            '• *Valor:* ' + formatBRL(targetItem.price) + '\n' +
+            '• *Meu nome:* ' + buyerName + '\n' +
+            '• *Meu WhatsApp:* ' + buyerPhone + '\n\n' +
+            'Estou ciente de que a retirada presencial é *a partir do dia 27* e não há envio/entrega.';
+
+          document.getElementById('whatsappConfirmBtn').href = 'https://wa.me/' + cleanWhats + '?text=' + encodeURIComponent(msg);
+          document.getElementById('reserveSuccessPane').classList.remove('hidden');
+          showToast('Reserva registrada! Clique para confirmar no WhatsApp.');
+        });
+
+        // Abas internas do Admin
+        document.getElementById('tabItemsBtn').addEventListener('click', function () {
+          showAdminSubTab('items');
+        });
+        document.getElementById('tabSettingsBtn').addEventListener('click', function () {
+          showAdminSubTab('settings');
+        });
+
+        // Exportações e Importação JSON
+        document.getElementById('exportHtmlBtn').addEventListener('click', exportStandaloneHTML);
+        document.getElementById('exportHtmlSettingsBtn').addEventListener('click', exportStandaloneHTML);
+        document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJSON);
+
+        document.getElementById('importJsonInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              var normalized = normalizePayload(parsed);
+              if (!normalized) throw new Error('Formato inválido');
+              // Mantém o pinHash atual se o backup antigo tinha PIN em texto plano
+              if (parsed.config && parsed.config.pin && !parsed.config.pinHash) {
+                computeSha256Hex(String(parsed.config.pin)).then(function (h) {
+                  normalized.config.pinHash = h;
+                  appState = normalized;
+                  saveToLocalStorage();
+                  markDirty(true);
+                  fillSettingsInputs();
+                  renderAll();
+                  showToast('Backup importado com sucesso! Baixe o index.html atualizado.');
+                });
+              } else {
+                appState = normalized;
+                saveToLocalStorage();
+                markDirty(true);
+                fillSettingsInputs();
+                renderAll();
+                showToast('Backup importado com sucesso! Baixe o index.html atualizado.');
+              }
+            } catch (err) {
+              showToast('Arquivo JSON inválido.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Upload de foto com compressão
+        document.getElementById('fieldPhotoFile').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, function (dataUrl) {
+            tempUploadedPhoto = dataUrl;
+            document.getElementById('fieldPhotoUrl').value = '';
+            document.getElementById('photoPreviewImg').src = dataUrl;
+            document.getElementById('photoPreviewWrap').classList.remove('hidden');
+          });
+        });
+
+        document.getElementById('fieldPhotoUrl').addEventListener('input', function (e) {
+          var url = (e.target.value || '').trim();
+          if (url) {
+            tempUploadedPhoto = '';
+            document.getElementById('photoPreviewImg').src = url;
+            document.getElementById('photoPreviewWrap').classList.remove('hidden');
+          } else if (!tempUploadedPhoto) {
+            document.getElementById('photoPreviewWrap').classList.add('hidden');
+          }
+        });
+
+        document.getElementById('clearPhotoBtn').addEventListener('click', function () {
+          tempUploadedPhoto = '';
+          document.getElementById('fieldPhotoFile').value = '';
+          document.getElementById('fieldPhotoUrl').value = '';
+          document.getElementById('photoPreviewWrap').classList.add('hidden');
+        });
+
+        document.getElementById('cancelEditBtn').addEventListener('click', resetItemForm);
+
+        // Salvar item (novo ou edição)
+        document.getElementById('itemForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var editId = document.getElementById('fieldItemId').value;
+          var title = (document.getElementById('fieldTitle').value || '').trim();
+          var category = document.getElementById('fieldCategory').value;
+          var price = parseFloat(document.getElementById('fieldPrice').value) || 0;
+          var status = document.getElementById('fieldStatus').value;
+          var description = (document.getElementById('fieldDescription').value || '').trim();
+          var urlInput = (document.getElementById('fieldPhotoUrl').value || '').trim();
+
+          var defaultPlaceholder = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f5f5f4'/%3E%3Ctext x='400' y='255' font-family='sans-serif' font-size='26' font-weight='bold' fill='%2378716c' text-anchor='middle'%3EBazar do Rol%C3%A2ndia%3C/text%3E%3C/svg%3E";
+          var finalImg = tempUploadedPhoto || urlInput || defaultPlaceholder;
+
+          if (editId) {
+            for (var i = 0; i < appState.items.length; i++) {
+              if (appState.items[i].id === editId) {
+                appState.items[i].title = title;
+                appState.items[i].category = category;
+                appState.items[i].price = price;
+                appState.items[i].status = status;
+                appState.items[i].description = description;
+                appState.items[i].imageUrl = finalImg;
+                appState.items[i].isExample = false;
+                if (status === 'disponivel') {
+                  appState.items[i].reservedBy = null;
+                }
+                break;
+              }
+            }
+            showToast('Item atualizado!');
+          } else {
+            appState.items.unshift({
+              id: 'item-' + Date.now(),
+              isExample: false,
+              title: title,
+              category: category,
+              price: price,
+              status: status,
+              description: description,
+              imageUrl: finalImg,
+              reservedBy: null
+            });
+            showToast('Novo item adicionado!');
+          }
+
+          saveToLocalStorage();
+          markDirty(true);
+          resetItemForm();
+          renderAll();
+        });
+
+        // Ações na lista do Admin (Liberar item, Editar, Excluir)
+        document.getElementById('adminItemsContainer').addEventListener('click', function (e) {
+          var btn = e.target.closest('.admin-action-btn');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          var id = btn.getAttribute('data-id');
+          if (!action || !id) return;
+
+          if (action === 'release') {
+            for (var i = 0; i < appState.items.length; i++) {
+              if (appState.items[i].id === id) {
+                appState.items[i].status = 'disponivel';
+                appState.items[i].reservedBy = null;
+                break;
+              }
+            }
+            saveToLocalStorage();
+            markDirty(true);
+            renderAll();
+            showToast('Item liberado e disponível novamente!');
+          } else if (action === 'edit') {
+            loadItemForEdit(id);
+          } else if (action === 'delete') {
+            openConfirmDialog(
+              'Excluir este item?',
+              'O produto será removido da lista do bazar.',
+              function () {
+                appState.items = appState.items.filter(function (it) { return it.id !== id; });
+                saveToLocalStorage();
+                markDirty(true);
+                renderAll();
+                showToast('Item excluído.');
+              }
+            );
+          }
+        });
+
+        // Limpar exemplos
+        document.getElementById('clearExamplesBtn').addEventListener('click', function () {
+          openConfirmDialog(
+            'Remover itens de exemplo?',
+            'Todos os itens de demonstração serão apagados, mantendo apenas os itens que você cadastrou.',
+            function () {
+              appState.items = appState.items.filter(function (it) {
+                return !it.isExample && String(it.id).indexOf('exemplo-') !== 0;
+              });
+              saveToLocalStorage();
+              markDirty(true);
+              renderAll();
+              showToast('Itens de exemplo removidos!');
+            }
+          );
+        });
+
+        // Salvar Configurações e Atualizar Hash do PIN
+        document.getElementById('settingsForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var whats = (document.getElementById('setWhatsapp').value || '').replace(/\D/g, '');
+          var loc = (document.getElementById('setLocation').value || '').trim();
+          var newPin = (document.getElementById('setNewPin').value || '').trim();
+
+          appState.config.whatsapp = whats || DEFAULT_CONFIG.whatsapp;
+          appState.config.neighborhood = loc || DEFAULT_CONFIG.neighborhood;
+
+          if (newPin) {
+            computeSha256Hex(newPin).then(function (newHash) {
+              appState.config.pinHash = newHash;
+              document.getElementById('setNewPin').value = '';
+              saveToLocalStorage();
+              markDirty(true);
+              syncLocations();
+              showToast('Configurações e novo PIN SHA-256 salvos!');
+            });
+          } else {
+            saveToLocalStorage();
+            markDirty(true);
+            syncLocations();
+            showToast('Configurações salvas! Clique em Baixar Site Pronto (index.html).');
+          }
+        });
+
+        // Modal de Confirmação
+        document.getElementById('confirmCancelBtn').addEventListener('click', function () {
+          pendingActionFn = null;
+          closeModal('confirmModal');
+        });
+        document.getElementById('confirmOkBtn').addEventListener('click', function () {
+          var fn = pendingActionFn;
+          pendingActionFn = null;
+          closeModal('confirmModal');
+          if (typeof fn === 'function') fn();
+        });
+
+        // Alerta ao fechar/atualizar se houver alterações não exportadas
+        window.addEventListener('beforeunload', function (e) {
+          if (hasUnsavedExport && isSessionAuthenticated()) {
+            e.preventDefault();
+            e.returnValue = '';
+          }
+        });
+      }
+
+      // ==================== INICIALIZAÇÃO ====================
+      function init() {
+        loadInitialState();
+        bindEvents();
+        renderAll();
+        checkSecretEntryTrigger();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
