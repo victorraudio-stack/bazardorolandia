@@ -300,7 +300,7 @@
   </main>
 
   <!-- MODAL DE RESERVA DO COMPRADOR -->
-  <div id="reserve-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="reserve-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
@@ -333,7 +333,7 @@
   </div>
 
   <!-- MODAL DE AUTENTICAÇÃO SECRETA (PIN) -->
-  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-stone-900">Acesso Restrito</h3>
@@ -366,7 +366,6 @@
       settings: {
         whatsapp: '5511989403091',
         neighborhood: 'Campo Limpo - Zona Sul, SP',
-        // SHA-256 de "1234"
         pinHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'
       },
       items: []
@@ -403,7 +402,6 @@
         console.warn('Erro ao ler localStorage:', e);
       }
 
-      // Se o arquivo HTML exportado tiver uma versão mais nova (ou se não houver localStorage, como na aba anônima), usa o embutido
       if (embedded && (!local || (embedded.dataVersion || 0) >= (local.dataVersion || 0))) {
         state = {
           dataVersion: embedded.dataVersion || Date.now(),
@@ -476,10 +474,10 @@
 
       const btns = document.querySelectorAll('.status-btn');
       if (btns.length >= 4) {
-        btns[0].textContent = `Todos (${total})`;
-        btns[1].textContent = `Disponíveis (${available})`;
-        btns[2].textContent = `Reservados (${reserved})`;
-        btns[3].textContent = `Vendidos (${sold})`;
+        btns[0].textContent = 'Todos (' + total + ')';
+        btns[1].textContent = 'Disponíveis (' + available + ')';
+        btns[2].textContent = 'Reservados (' + reserved + ')';
+        btns[3].textContent = 'Vendidos (' + sold + ')';
       }
 
       const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
@@ -513,39 +511,33 @@
         const badgeText = isAvailable ? 'Disponível' : isReserved ? 'Reservado' : 'Vendido';
 
         const imgHtml = item.image
-          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-52 object-cover" />`
-          : `<div class="w-full h-52 bg-stone-100 flex items-center justify-center text-stone-400 text-xs font-medium">Sem foto cadastrada</div>`;
+          ? '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" class="w-full h-52 object-cover" />'
+          : '<div class="w-full h-52 bg-stone-100 flex items-center justify-center text-stone-400 text-xs font-medium">Sem foto cadastrada</div>';
 
         const actionBtn = isAvailable
-          ? `<button onclick="openReserveModal('${escapeHtml(item.id)}')" class="w-full bg-stone-900 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition">Reservar Item</button>`
-          : `<button disabled class="w-full bg-stone-100 text-stone-400 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl cursor-not-allowed">${isReserved ? 'Item Reservado' : 'Item Vendido'}</button>`;
+          ? '<button onclick="openReserveModal(\'' + escapeHtml(item.id) + '\')" class="w-full bg-stone-900 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition">Reservar Item</button>'
+          : '<button disabled class="w-full bg-stone-100 text-stone-400 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl cursor-not-allowed">' + (isReserved ? 'Item Reservado' : 'Item Vendido') + '</button>';
 
-        return `
-          <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="relative">
-                ${imgHtml}
-                <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs ${badgeClass}">
-                  ${badgeText}
-                </span>
-                <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/90 text-stone-800 shadow-xs">
-                  ${escapeHtml(item.category || 'Outros')}
-                </span>
-              </div>
-              <div class="p-4 space-y-1.5">
-                <h3 class="font-extrabold text-stone-900 text-base line-clamp-1">${escapeHtml(item.title)}</h3>
-                <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${escapeHtml(item.description)}</p>
-              </div>
-            </div>
-            <div class="px-4 pb-4 pt-2 border-t border-stone-100 space-y-3">
-              <div class="flex items-baseline justify-between">
-                <span class="text-lg font-extrabold text-stone-900">${formatBRL(item.price)}</span>
-                <span class="text-[11px] text-stone-400">Retirada dia 27+</span>
-              </div>
-              ${actionBtn}
-            </div>
-          </article>
-        `;
+        return '<article class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="relative">' +
+              imgHtml +
+              '<span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm ' + badgeClass + '">' + badgeText + '</span>' +
+              '<span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/90 text-stone-800 shadow-sm">' + escapeHtml(item.category || 'Outros') + '</span>' +
+            '</div>' +
+            '<div class="p-4 space-y-1.5">' +
+              '<h3 class="font-extrabold text-stone-900 text-base line-clamp-1">' + escapeHtml(item.title) + '</h3>' +
+              '<p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">' + escapeHtml(item.description) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="px-4 pb-4 pt-2 border-t border-stone-100 space-y-3">' +
+            '<div class="flex items-baseline justify-between">' +
+              '<span class="text-lg font-extrabold text-stone-900">' + formatBRL(item.price) + '</span>' +
+              '<span class="text-[11px] text-stone-400">Retirada dia 27+</span>' +
+            '</div>' +
+            actionBtn +
+          '</div>' +
+        '</article>';
       }).join('');
     }
 
@@ -578,14 +570,12 @@
       closeReserveModal();
 
       const ownerPhone = (state.settings.whatsapp || '').replace(/\D/g, '');
-      const msg = encodeURIComponent(
-        `Olá! Tenho interesse em reservar o item *${item.title}* (${formatBRL(item.price)}) do Bazar do Rolândia.\n` +
-        `Meu nome: ${buyerName}\n` +
-        `Meu WhatsApp: ${buyerPhone}\n` +
-        `Estou ciente de que a retirada presencial ocorre a partir do dia 27.`
-      );
+      const text = 'Olá! Tenho interesse em reservar o item *' + item.title + '* (' + formatBRL(item.price) + ') do Bazar do Rolândia.\n' +
+        'Meu nome: ' + buyerName + '\n' +
+        'Meu WhatsApp: ' + buyerPhone + '\n' +
+        'Estou ciente de que a retirada presencial ocorre a partir do dia 27.';
       if (ownerPhone) {
-        window.open(`https://wa.me/${ownerPhone}?text=${msg}`, '_blank');
+        window.open('https://wa.me/' + ownerPhone + '?text=' + encodeURIComponent(text), '_blank');
       }
     }
 
@@ -659,7 +649,6 @@
       const badge = document.getElementById('admin-active-badge');
       badge.classList.add('hidden');
       badge.classList.remove('flex');
-      // Remove parâmetro secreto da URL sem recarregar
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, document.title, window.location.pathname);
       }
@@ -804,30 +793,28 @@
             : '<span class="text-stone-700 bg-stone-200 px-2 py-0.5 rounded-full text-[11px] font-bold">Vendido</span>';
 
         const buyerInfo = item.reservedBy
-          ? `<p class="text-[11px] text-amber-800 mt-1">Reservado por: <strong>${escapeHtml(item.reservedBy.name)}</strong> (${escapeHtml(item.reservedBy.phone)})</p>`
+          ? '<p class="text-[11px] text-amber-800 mt-1">Reservado por: <strong>' + escapeHtml(item.reservedBy.name) + '</strong> (' + escapeHtml(item.reservedBy.phone) + ')</p>'
           : '';
 
         const releaseBtn = item.status !== 'available'
-          ? `<button onclick="releaseItem('${escapeHtml(item.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Liberar item</button>`
+          ? '<button onclick="releaseItem(\'' + escapeHtml(item.id) + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Liberar item</button>'
           : '';
 
-        return `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-stone-900">${escapeHtml(item.title)}</span>
-                ${statusLabel}
-              </div>
-              <p class="text-xs text-stone-500 mt-0.5">${formatBRL(item.price)} • ${escapeHtml(item.category)}</p>
-              ${buyerInfo}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${releaseBtn}
-              <button onclick="editItem('${escapeHtml(item.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">Editar</button>
-              <button onclick="deleteItem('${escapeHtml(item.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">Excluir</button>
-            </div>
-          </div>
-        `;
+        return '<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+          '<div>' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="font-bold text-sm text-stone-900">' + escapeHtml(item.title) + '</span>' +
+              statusLabel +
+            '</div>' +
+            '<p class="text-xs text-stone-500 mt-0.5">' + formatBRL(item.price) + ' • ' + escapeHtml(item.category) + '</p>' +
+            buyerInfo +
+          '</div>' +
+          '<div class="flex flex-wrap gap-2">' +
+            releaseBtn +
+            '<button onclick="editItem(\'' + escapeHtml(item.id) + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">Editar</button>' +
+            '<button onclick="deleteItem(\'' + escapeHtml(item.id) + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">Excluir</button>' +
+          '</div>' +
+        '</div>';
       }).join('');
     }
 
@@ -874,7 +861,7 @@
           state.dataVersion = Date.now();
           persistLocal();
           renderAdminPanel();
-          alert(`Sucesso! ${importedItems.length} itens importados. Agora clique em "Baixar Site Pronto (index.html)" para gerar o arquivo final do GitHub.`);
+          alert('Sucesso! ' + importedItems.length + ' itens importados. Agora clique em "Baixar Site Pronto (index.html)" para gerar o arquivo final do GitHub.');
         } catch (err) {
           alert('Erro ao ler o arquivo JSON: ' + err.message);
         }
@@ -886,14 +873,11 @@
       state.dataVersion = Date.now();
       persistLocal();
 
-      // Clona o documento atual e limpa estados temporários de interface antes de serializar
       const docClone = document.documentElement.cloneNode(true);
       const embeddedScript = docClone.querySelector('#bazar-embedded-data');
-      // Escapa </script> dentro do JSON para nunca quebrar a tag HTML
-      const safeJson = JSON.stringify(state).replace(/<\//g, '<\\/');
+      const safeJson = JSON.stringify(state).split('</script>').join('<\\/script>');
       embeddedScript.textContent = safeJson;
 
-      // Garante que o arquivo baixado sempre abra na vitrine pública travada
       const viewStore = docClone.querySelector('#view-storefront');
       const viewAdmin = docClone.querySelector('#view-admin');
       const badge = docClone.querySelector('#admin-active-badge');
